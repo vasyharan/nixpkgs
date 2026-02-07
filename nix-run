@@ -1,22 +1,30 @@
 #!/usr/bin/env bash
 
+EXTRA_OPTS=""
+if [[ -v NIX_RUN_ABORT_ON_WARN ]]; then
+  EXTRA_OPTS="--option abort-on-warn true --show-trace"
+fi
+
 case "$OSTYPE" in
   "darwin"*)
     if command -v darwin-rebuild &> /dev/null; then
       set -x
-      darwin-rebuild "$@"
+      darwin-rebuild $EXTRA_OPTS \
+        "$@"
     else
       set -x
-      nix --extra-experimental-features nix-command \
-          --extra-experimental-features flakes \
-          run github:LnL7/nix-darwin -- "$@"
+      nix $EXTRA_OPTS \
+        --extra-experimental-features nix-command \
+        --extra-experimental-features flakes \
+        run github:LnL7/nix-darwin -- "$@"
     fi
     ;;
   "linux-gnu"*)
     set -x
-    nix --extra-experimental-features nix-command \
-        --extra-experimental-features flakes \
-        run github:nix-community/home-manager -- "$@"
+    nix $EXTRA_OPTS \
+      --extra-experimental-features nix-command \
+      --extra-experimental-features flakes \
+      run github:nix-community/home-manager -- "$@"
     ;;
   *)
     echo "unhandled os: ${OSTYPE}" && exit 1
