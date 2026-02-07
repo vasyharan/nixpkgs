@@ -63,5 +63,13 @@
       plugins = with pkgs; [
         # (mkZshPlugin { pkg = zsh-powerlevel10k; file = "powerlevel10k.zsh-theme"; })
       ];
+      siteFunctions = {
+        git-configure-fetch-only-mine = ''
+          git config --add remote.origin.fetch "+refs/heads/$USER/*:refs/remotes/origin/$USER/*"
+          git config --add remote.origin.fetch "+refs/heads/main:refs/remotes/origin/main"
+          git config --unset remote.origin.fetch "heads/\*"
+          git for-each-ref --format='"%(refname)"' refs/remotes/ | xargs -n1 git update-ref -d && git fetch
+        '';
+      };
     };
 }
