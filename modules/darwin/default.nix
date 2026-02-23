@@ -46,6 +46,7 @@
   fonts = {
     packages = [
       pkgs.nerd-fonts.sauce-code-pro
+      pkgs.nerd-fonts.lilex
     ];
   };
 

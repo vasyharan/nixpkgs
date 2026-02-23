@@ -48,12 +48,20 @@
         "$schema" = "https://starship.rs/config-schema.json";
         add_newline = true;
         format = "$directory \${custom.jj}\${custom.git}$cmd_duration$line_break$character";
-        right_format = "$battery$all";
+        right_format = "$battery $all$time";
 
         aws.disabled = true;
         package.disabled = true;
 
+        time = {
+          disabled = false;
+          style = "bright-black";
+          time_format = "%R";
+          format = " [\\[$time\\]]($style)";
+        };
+
         battery = {
+          disabled = true;
           format = "[$symbol]($style)";
           unknown_symbol = "";
         };
