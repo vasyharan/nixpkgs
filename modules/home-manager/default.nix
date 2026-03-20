@@ -211,31 +211,6 @@
             shell = [ "starship-jj" "--ignore-working-copy" "starship" ];
             use_stdin = false;
             when = true;
-            # description = "The current jj status";
-            # when = "jj --ignore-working-copy root";
-            # format = "[$symbol($output)]($style)";
-            # style = "bright-black";
-            # command = ''
-            #   jj log --revisions @ --no-graph --ignore-working-copy --color never --limit 1 --template '
-            #     concat(
-            #       raw_escape_sequence("\x1b[35m"),
-            #       coalesce(bookmarks, change_id.shortest()),
-            #       raw_escape_sequence("\x1b[0m"),
-            #       " ",
-            #       raw_escape_sequence("\x1b[90m"),
-            #       if(empty, "∅ "),
-            #       coalesce(
-            #         truncate_end(27, description.first_line(), "…"),
-            #         "(no description set)",
-            #       ),
-            #       raw_escape_sequence("\x1b[0m"),
-            #       if(conflict, raw_escape_sequence("\x1b[91m") ++ "!" ++ raw_escape_sequence("\x1b[0m")),
-            #       if(divergent, raw_escape_sequence("\x1b[91m") ++ "¡" ++ raw_escape_sequence("\x1b[0m")),
-            #       if(hidden, raw_escape_sequence("\x1b[90m") ++ "¿" ++ raw_escape_sequence("\x1b[0m")),
-            #       if(immutable, raw_escape_sequence("\x1b[90m") ++ "" ++ raw_escape_sequence("\x1b[0m")),
-            #     )
-            #   '
-            # '';
           };
         };
       };
@@ -258,6 +233,10 @@
             bg = "#98971a";
             fg = "#fbf1c7";
           };
+        };
+
+        aliases = {
+          "fetch" = [ "git" "fetch" "-b" "main" "-b" "glob:haran/*" ];
         };
       };
     };

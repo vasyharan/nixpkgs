@@ -3,41 +3,41 @@
   home = {
     imports = [
       ../home/modules/git.personal.nix
-      ../home/modules/kitty.nix
-      ../home/modules/vscode.nix
     ];
-    zdg.configFile = {
-      karabiner = {
-        source = ../../dotfiles/karabiner;
-        recursive = true;
-      };
+    xdg.configFile = {
+      # karabiner = {
+      #   source = ../../dotfiles/karabiner;
+      #   recursive = true;
+      # };
     };
   };
 
   services = {
-    karabiner-elements.enable = true;
+    karabiner-elements.enable = false;
   };
   environment = {
     systemPackages = with pkgs; [
-      colima
-      k9s
-      kubectl
-      (google-cloud-sdk.withExtraComponents ([ google-cloud-sdk.components.gke-gcloud-auth-plugin ]))
+      claude-code
+      claude-code-acp
+      # colima
+      # k9s
+      # kubectl
+      # (google-cloud-sdk.withExtraComponents ([ google-cloud-sdk.components.gke-gcloud-auth-plugin ]))
 
-      eza
-      bat
-      tree
-      fd
+      # eza
+      # bat
+      # tree
+      # fd
       jq
     ];
   };
 
   home.programs.zsh = {
     shellAliases = {
-      cat = "bat";
-      ls = "exa";
-      k = "kubectl";
-      gc = "gcloud";
+      # cat = "bat";
+      # ls = "exa";
+      # k = "kubectl";
+      # gc = "gcloud";
     };
   };
 }

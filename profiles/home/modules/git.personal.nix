@@ -7,6 +7,12 @@
       };
     };
   };
+  programs.jujutsu = {
+    settings = {
+      user = {
+        name = "Thirukumaran Vaseeharan";
+        email = "vasyharan@gmail.com";
+      };
+    };
+  };
 }
-
-

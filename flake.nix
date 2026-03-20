@@ -43,13 +43,13 @@
           starship-jj = inputs.starship-jj.packages.${system}.default;
           # https://github.com/LnL7/nix-darwin/issues/1041
           # karabiner-elements = inputs.nixpkgs-stable.legacyPackages.${system}.karabiner-elements;
-          karabiner-elements = prev.karabiner-elements.overrideAttrs (attrs: {
-            version = "14.13.0";
-            src = prev.fetchurl {
-              inherit (attrs.src) url;
-              hash = "sha256-gmJwoht/Tfm5qMecmq1N6PSAIfWOqsvuHU8VDJY8bLw=";
-            };
-          });
+          # karabiner-elements = prev.karabiner-elements.overrideAttrs (attrs: {
+          #   version = "14.13.0";
+          #   src = prev.fetchurl {
+          #     inherit (attrs.src) url;
+          #     hash = "sha256-gmJwoht/Tfm5qMecmq1N6PSAIfWOqsvuHU8VDJY8bLw=";
+          #   };
+          # });
         })
       ];
 
@@ -115,11 +115,11 @@
         };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+      systems = [ "x86_64-linux" "aarch64-darwin" ];
       flake = {
         darwinConfigurations = {
           thinktank = mkDarwinConfiguration {
-            system = "x86_64-darwin";
+            system = "aarch64-darwin";
             extraModules = [
               ./profiles/darwin/thinktank.nix
             ];
