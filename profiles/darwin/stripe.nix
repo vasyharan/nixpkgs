@@ -69,10 +69,13 @@
       # fi
     '';
     dirHashes = {
-      metronome = "$HOME/stripe/metronome";
-      stripe = "$HOME/stripe";
+      met = "$HOME/stripe/metronome";
+      st = "$HOME/stripe";
 
+      ws = "$HOME/stripe/metronome/ws";
       kafka = "$HOME/stripe/metronome/kafka";
+      api = "$HOME/stripe/metronome/api";
+      manifests = "$HOME/stripe/metronome/kubernetes-manifests";
       mri = "$HOME/stripe/metronome/metering-rating-invoicing-service";
       substrate = "$HOME/stripe/metronome/substrate";
     };
