@@ -54,8 +54,7 @@
       ];
 
       mkOverrideOverlays = { system }: [
-        (final: prev: {
-        })
+        (final: prev: { })
       ];
 
       mkDarwinConfiguration =

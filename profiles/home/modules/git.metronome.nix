@@ -6,7 +6,7 @@
         email = "haran@metronome.com";
       };
     };
-    ignores = [ ".DS_Store" "tf.plan" ".zed/debug.json" ];
+    ignores = [ ".zed/debug.json" ".envrc" ];
   };
   programs.jujutsu = {
     settings = {
@@ -16,7 +16,7 @@
       };
 
       aliases = {
-        "fetch" = ["git" "fetch" "-b" "main" "-b" "glob:haran/*"];
+        "fetch" = [ "git" "fetch" "-b" "main" "-b" "glob:haran/*" ];
       };
     };
   };

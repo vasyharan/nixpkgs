@@ -11,10 +11,12 @@ lib: basePath: rec {
   '';
   pluginWithLua = { plugin, file ? plugin.pname }: {
     inherit plugin;
-    config = readLuaSection file;
+    type = "lua";
+    config = readFile file "lua";
   };
   pluginWithCfg = { plugin, file ? plugin.pname }: {
     inherit plugin;
+    type = "viml";
     config = readVimSection file;
   };
 }

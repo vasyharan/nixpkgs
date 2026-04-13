@@ -261,29 +261,30 @@
         };
       };
     };
-    delta = { 
-      enable = true; 
+    delta = {
+      enable = true;
       enableGitIntegration = true;
     };
     git = {
       enable = true;
+      signing = {
+        format = null;
+      };
       settings = {
         aliases = {
           st = "status";
           co = "checkout";
           cb = "checkout -b";
         };
-        # extraConfig = {
-          init = {
-            defaultBranch = "main";
-          };
-          delta = {
-            navigate = true;
-          };
-          help = {
-            autocorrect = 1;
-          };
-        # };
+        init = {
+          defaultBranch = "main";
+        };
+        delta = {
+          navigate = true;
+        };
+        help = {
+          autocorrect = 1;
+        };
       };
       ignores = [ ".DS_Store" "tf.plan" ];
     };
