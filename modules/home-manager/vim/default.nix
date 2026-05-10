@@ -1,5 +1,5 @@
 { config, pkgs, lib, ... }: {
-  imports = [ ./ui ./treesitter ./lsp ./completion ./dap ];
+  imports = [ ./ui ./treesitter ./lsp ./completion ];
   programs.neovim =
     let
       inherit (lib.vimUtils ./.) readVimSection readLuaSection pluginWithLua;
