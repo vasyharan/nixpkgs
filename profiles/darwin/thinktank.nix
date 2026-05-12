@@ -18,7 +18,7 @@
   environment = {
     systemPackages = with pkgs; [
       claude-code
-      claude-code-acp
+      claude-agent-acp
       # colima
       # k9s
       # kubectl

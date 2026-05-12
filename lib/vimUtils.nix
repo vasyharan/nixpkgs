@@ -17,6 +17,6 @@ lib: basePath: rec {
   pluginWithCfg = { plugin, file ? plugin.pname }: {
     inherit plugin;
     type = "viml";
-    config = readVimSection file;
+    config = readFile file "vim";
   };
 }

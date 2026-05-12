@@ -1,6 +1,6 @@
 local cmp_lsp = require('cmp_nvim_lsp')
 
-vim.lsp.set_log_level("off")
+vim.lsp.log.set_level("off")
 
 local function lsp_on_attach(client, bufnr) -- {{{
   -- Use an on_attach function to only map the following keys
