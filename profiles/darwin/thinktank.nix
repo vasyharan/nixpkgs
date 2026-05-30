@@ -34,6 +34,7 @@
 
   home.programs.zsh = {
     shellAliases = {
+      dc = "docker compose";
       # cat = "bat";
       # ls = "exa";
       # k = "kubectl";
