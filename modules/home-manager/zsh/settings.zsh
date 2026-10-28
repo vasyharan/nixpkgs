@@ -125,6 +125,8 @@ bind-git-helper f b t r h s p
 unset -f bind-git-helper
 # }}}
 
+setopt TRANSIENT_RPROMPT
+
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 [[ ! -f ~/.config/zsh/secrets ]] || source ~/.config/zsh/secrets
 
