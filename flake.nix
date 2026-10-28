@@ -1,25 +1,26 @@
 {
   description = "vasyharan's nix configuration";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixpkgs-25.11-darwin";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.follows = "nixpkgs-stable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-utils.url = "github:numtide/flake-utils/v1.0.0";
     darwin = {
-      url = "github:lnl7/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
     home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
     zjstatus = {
-      url = "github:dj95/zjstatus/v0.22.0";
+      url = "github:dj95/zjstatus/v0.25.0";
       inputs.nixpkgs.follows = "nixpkgs-stable";
       inputs.flake-utils.follows = "flake-utils";
     };
-    starship-jj = {
-      url = "gitlab:lanastara_foss/starship-jj/0.7.0";
+    jj-starship = {
+      url = "github:dmmulroy/jj-starship/v0.7.4";
       inputs.nixpkgs.follows = "nixpkgs-stable";
       inputs.flake-utils.follows = "flake-utils";
     };
@@ -38,9 +39,9 @@
 
       mkDefaultOverlays = { system }: [
         # (import ./overlay.nix)
+        (inputs.jj-starship.overlays.default )
         (final: prev: {
           zjstatus = inputs.zjstatus.packages.${system}.default;
-          starship-jj = inputs.starship-jj.packages.${system}.default;
           # https://github.com/LnL7/nix-darwin/issues/1041
           # karabiner-elements = inputs.nixpkgs-stable.legacyPackages.${system}.karabiner-elements;
           # karabiner-elements = prev.karabiner-elements.overrideAttrs (attrs: {

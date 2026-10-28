@@ -10,7 +10,7 @@
       ripgrep
       unixtools.watch
       coreutils
-      starship-jj
+      jj-starship
     ];
   };
 
@@ -47,7 +47,7 @@
       settings = {
         "$schema" = "https://starship.rs/config-schema.json";
         add_newline = true;
-        format = "$directory \${custom.jj}\${custom.git}$cmd_duration$line_break$character";
+        format = "$directory \${custom.jj}$cmd_duration$line_break$character";
         right_format = "$battery $all$time";
 
         aws.disabled = true;
@@ -184,33 +184,10 @@
         };
 
         custom = {
-          git_branch = {
-            command = "starship module git_branch";
-            format = "[$symbol($output)]($style)";
-          };
-          git_status = {
-            command = "starship module git_status";
-            format = "[$symbol($output)]($style)";
-          };
-          git_commit = {
-            command = "starship module git_commit";
-            format = "[$symbol($output)]($style)";
-          };
-          git_state = {
-            command = "starship module git_state";
-            format = "[$symbol($output)]($style)";
-          };
-          git = {
-            when = "! jj --ignore-working-copy root";
-            format = "\${custom.git_branch}\${custom.git_commit}\${custom.git_state}\${custom.git_status}";
-          };
           jj = {
-            command = "prompt";
-            format = "$output";
-            ignore_timeout = true;
-            shell = [ "starship-jj" "--ignore-working-copy" "starship" ];
-            use_stdin = false;
-            when = true;
+            when = "jj-starship detect";
+            shell = [ "jj-starship" ];
+            format = "$output ";
           };
         };
       };
