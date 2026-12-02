@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
-EXTRA_OPTS=""
+EXTRA_OPTS="--impure"
 if [[ -v NIX_RUN_ABORT_ON_WARN ]]; then
-  EXTRA_OPTS="--option abort-on-warn true --show-trace"
+  EXTRA_OPTS="$EXTRA_OPTS --option abort-on-warn true --show-trace"
 fi
 
 case "$OSTYPE" in

@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, config, ... }: {
   imports = [ ./zsh ./vim ./zellij ];
 
   home = {
@@ -27,6 +27,11 @@
       recursive = true;
     };
   };
+
+  # Requires --impure: resolves against the cwd the flake was invoked from
+  # (the checkout root, per README's `--flake .` usage) instead of a guessed path.
+  home.file.".claude/CLAUDE.md".source =
+    config.lib.file.mkOutOfStoreSymlink (builtins.getEnv "PWD" + "/dotfiles/claude/CLAUDE.md");
 
   programs = {
     home-manager.enable = true;
