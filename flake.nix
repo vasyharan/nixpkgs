@@ -38,14 +38,14 @@
       inherit (darwin.lib) darwinSystem;
 
       mkDefaultOverlays = { system }: [
-        (inputs.jj-starship.overlays.default )
+        (inputs.jj-starship.overlays.default)
         (final: prev: {
           inherit (import inputs.nixpkgs-unstable {
             system = final.stdenv.hostPlatform.system;
             config = prev.config;
-          }) claude-code claude-code-acp;
-          vimPlugins = prev.vimPlugins // { };
+          }) claude-code claude-code-acp jujutsu;
           zjstatus = inputs.zjstatus.packages.${system}.default;
+          vimPlugins = prev.vimPlugins // { };
           # https://github.com/LnL7/nix-darwin/issues/1041
           # karabiner-elements = inputs.nixpkgs-stable.legacyPackages.${system}.karabiner-elements;
           # karabiner-elements = prev.karabiner-elements.overrideAttrs (attrs: {
