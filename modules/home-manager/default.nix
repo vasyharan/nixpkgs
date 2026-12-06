@@ -11,6 +11,7 @@
       unixtools.watch
       coreutils
       jj-starship
+      gh
     ];
   };
 
