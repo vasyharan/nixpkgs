@@ -204,6 +204,7 @@
         ui = {
           pager = ":builtin";
         };
+
         colors = {
           "diff token" = {
             underline = false;
@@ -218,8 +219,13 @@
           };
         };
 
+        revset-aliases = {
+          "closest_bookmark(to)" = "heads(::to & bookmarks())";
+        };
+
         aliases = {
           "fetch" = [ "git" "fetch" "-b" "main" "-b" "glob:haran/*" ];
+          "tug" = [ "bookmark" "move" "--from" "closest_bookmark(@-)" "--to" "@-" ];
         };
       };
     };
