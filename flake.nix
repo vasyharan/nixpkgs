@@ -33,7 +33,7 @@
   outputs = { self, flake-parts, nixpkgs, darwin, home-manager, ... } @inputs:
     let
       lib = nixpkgs.lib.extend
-        (final: prev: (import ./lib final) // home-manager.lib);
+        (final: prev: home-manager.lib);
 
       inherit (darwin.lib) darwinSystem;
 
