@@ -23,10 +23,6 @@
     "ripgrep/ripgreprc" = {
       source = ../../dotfiles/ripgreprc;
     };
-    starship-jj = {
-      source = ../../dotfiles/starship-jj;
-      recursive = true;
-    };
   };
 
   # Requires --impure: resolves against the cwd the flake was invoked from
@@ -53,148 +49,127 @@
       settings = {
         "$schema" = "https://starship.rs/config-schema.json";
         add_newline = true;
-        format = "$directory \${custom.jj}$cmd_duration$line_break$character";
+        format = "$hostname$directory\${custom.jj}\${git_branch}\${git_commit}$cmd_duration$jobs$line_break$character";
         right_format = "$battery $all$time";
-
-        aws.disabled = true;
-        package.disabled = true;
-
-        time = {
-          disabled = false;
-          style = "bright-black";
-          time_format = "%R";
-          format = " [\\[$time\\]]($style)";
-        };
-
-        battery = {
+        aws = {
           disabled = true;
-          format = "[$symbol]($style)";
-          unknown_symbol = "";
         };
-
-        battery.display = [
-          {
-            threshold = 30;
-            style = "bright-yellow";
-            discharging_symbol = "";
-            charging_symbol = "";
-          }
-          {
-            threshold = 10;
-            style = "bright-red";
-            discharging_symbol = "";
-            charging_symbol = "";
-          }
-        ];
-
+        username = {
+          disabled = true;
+        };
+        hostname = {
+          ssh_symbol = "";
+          format = "[$ssh_symbol]($style) ";
+        };
         character = {
-          success_symbol = "[;](green)";
           error_symbol = "[;](red)";
+          success_symbol = "[;](green)";
           vimcmd_symbol = "[;](purple)";
         };
-
-        directory = {
-          format = "[$path]($style)[$read_only]($read_only_style)";
-          style = "cyan";
-        };
-
         cmd_duration = {
-          format = "[$duration]($style)";
+          format = "[$duration]($style) ";
           style = "yellow";
         };
-
+        custom = {
+          jj = {
+            when = "jj-starship detect";
+            shell = [ "jj-starship" "--no-jj-prefix" "--no-git-prefix" "--no-jj-id" "--strip-bookmark-prefix" "haran/" ];
+            format = "$output ";
+            symbol = "";
+          };
+        };
+        directory = {
+          format = "([$path]($style)[$read_only]($read_only_style) )";
+          style = "cyan";
+        };
+        git_branch = {
+          format = "[\\($branch(:$remote_branch)\\)]($style) ";
+          style = "green";
+          only_attached = true;
+        };
+        git_commit = {
+          style = "bright-black";
+        };
+        git_state = {
+          style = "bright-black";
+          format = " \\([$state( $progress_current/$progress_total)]($style)\\)";
+        };
+        git_status = {
+          format = "( [\\[$all_status$ahead_behind\\]]($style))";
+        };
+        buf = {
+          format = " [$symbol](#54d7ff)[( $version)]($style)";
+          style = "bright-black";
+          symbol = "󰿘";
+        };
+        golang = {
+          format = " [$symbol](#6ecefd)[( $version)]($style)";
+          style = "bright-black";
+          version_format = "v\${major}.\${minor}";
+          symbol = "󰟓";
+        };
+        java = {
+          format = "( [$symbol](#3a75b0)[( $version)]($style))";
+          style = "bright-black";
+          symbol = "";
+          version_format = "v$major";
+        };
+        maven = {
+          format = "( [$symbol](#bf6444)[( $version)]($style))";
+          style = "bright-black";
+          version_format = "v$major.$minor";
+        };
         nix_shell = {
-          symbol = "";
           format = " [$symbol](#73b1e0)";
           impure_msg = "";
           pure_msg = "";
           style = "bright-black";
+          symbol = "";
         };
-
-        buf = {
-          symbol = "󰿘";
-          format = " [$symbol](#54d7ff)[( $version)]($style)";
-          style = "bright-black";
-        };
-
-        golang = {
-          symbol = "󰟓";
-          format = " [$symbol](#6ecefd)[( $version)]($style)";
-          style = "bright-black";
-        };
-
         nodejs = {
-          symbol = "󰎙";
           format = " [$symbol](#4f9e3d)[( $version)]($style)";
-          version_format = "v$major";
-          style = "bright-black";
           not_capable_style = "bright-red";
+          style = "bright-black";
+          symbol = "󰎙";
+          version_format = "v$major";
         };
-
+        package = {
+          format = "( [$symbol](#98971a)[( $version)]($style))";
+          style = "bright-black";
+          symbol = "";
+        };
         python = {
-          symbol = "";
-          # format = " [$symbol](#2d6291)[( $virtualenv)]($style)";
           format = "( [$symbol](#2d6291)[$pyenv_prefix( $version)( \\($virtualenv\\))]($style))";
           style = "bright-black";
+          symbol = "";
         };
-
-        java = {
-          symbol = "";
-          format = "( [$symbol](#3a75b0)[( $version)]($style))";
-          version_format = "v$major";
+        ruby = {
+          symbol = "";
+          format = "( [$symbol](#de2124)[( $version)]($style))";
           style = "bright-black";
+          version_format = "v\${major}.\${minor}";
         };
-
         rust = {
-          symbol = "";
           format = "( [$symbol](#0e6756)[( $version)]($style))";
           style = "bright-black";
+          symbol = "";
         };
-
+        scala = {
+          format = "( [$symbol](#ce4235)[( $version)]($style))";
+          style = "bright-black";
+          symbol = "";
+        };
         terraform = {
-          symbol = "";
           format = "( [$symbol](#5245e1)[ $version](bright-black))";
           style = "";
+          symbol = "";
           version_format = "v$major.$minor";
         };
-
-        git_branch = {
-          disabled = true;
-          format = "[$branch]($style)";
+        time = {
+          disabled = false;
+          format = " [\\[$time\\]]($style)";
           style = "bright-black";
-        };
-
-        git_status = {
-          disabled = true;
-          format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218)( $ahead_behind$stashed)]($style)";
-          style = "cyan";
-          conflicted = "";
-          untracked = "";
-          modified = "";
-          staged = "";
-          renamed = "";
-          deleted = "";
-          stashed = "≡";
-        };
-
-        git_commit = {
-          disabled = true;
-          format = "[\($hash$tag\)]($style)";
-          style = "bright-black";
-        };
-
-        git_state = {
-          disabled = true;
-          format = "\([$state( $progress_current/$progress_total)]($style)\)";
-          style = "bright-black";
-        };
-
-        custom = {
-          jj = {
-            when = "jj-starship detect";
-            shell = [ "jj-starship" ];
-            format = "$output ";
-          };
+          time_format = "%R";
         };
       };
     };
